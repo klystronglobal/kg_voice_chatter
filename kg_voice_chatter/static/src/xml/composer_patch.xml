@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.Composer.sendButton" t-inherit-mode="extension">
+        <xpath expr="//VoiceRecorder" position="replace">
+            <VoiceRecorder t-if="thread and allowUpload"
+                composer="props.composer"
+                attachmentUploader="attachmentUploader"
+                onchangeRecording.bind="() => this.state.recording = !this.state.recording"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="mail.AttachmentList" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-AttachmentCard')]" position="attributes">
+            <attribute name="t-attf-class">{{ attachment.voice ? 'bg-200' : 'bg-300'}}</attribute>
+        </xpath>
+    </t>
+</templates>
